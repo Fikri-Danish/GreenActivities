@@ -529,6 +529,42 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginLeft: SPACING.xs,
   },
+// Milestone Tracker Styles
+  milestoneContainer: {
+    paddingVertical: SPACING.md,
+    marginBottom: SPACING.md,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.border,
+  },
+  milestoneHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: SPACING.sm,
+  },
+  milestoneTitle: {
+    fontSize: TYPOGRAPHY.h4,
+    fontWeight: '700',
+    marginLeft: SPACING.xs,
+    color: COLORS.textPrimary,
+  },
+  milestoneProgressBarContainer: {
+    height: 10,
+    backgroundColor: '#E0E0E0',
+    borderRadius: 5,
+    overflow: 'hidden',
+    marginBottom: SPACING.xs,
+  },
+  milestoneProgressBar: {
+    height: '100%',
+    backgroundColor: COLORS.primaryLight,
+    borderRadius: 5,
+  },
+  milestoneProgressText: {
+    fontSize: TYPOGRAPHY.small,
+    color: COLORS.textSecondary,
+    textAlign: 'center',
+    fontWeight: '600',
+  },
 });
 
 export default styles;

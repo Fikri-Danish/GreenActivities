@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { FlatList, StatusBar, Text, TextInput, View, Image, TouchableOpacity, Alert } from 'react-native';
+import MilestoneTracker from '../components/MilestoneTracker'
 import styles from '../Appstyles';
 
 const API_URL = 'https://onlinegreenactivitieswebservice.onrender.com';
@@ -79,6 +80,9 @@ export default function ActivityListScreen({ navigation }) {
   return (
     <View style={styles.listContainer}>
       <StatusBar />
+
+      <MilestoneTracker activityCount={activities.length} />
+
       <TouchableOpacity
         style={styles.listAddButton}
         onPress={() => navigation.navigate('AddActivity')}
@@ -98,6 +102,7 @@ export default function ActivityListScreen({ navigation }) {
         keyExtractor={(item) => item.id.toString()}
         showsVerticalScrollIndicator={false}
       />
+
     </View>
   );
 }
