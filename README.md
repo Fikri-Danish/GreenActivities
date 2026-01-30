@@ -1,8 +1,7 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/sikCRFk_)
-# App Name
+# Green Activities
 
-A brief description of the mobile application and its purpose.  
-(Example: This app allows users to manage tasks and sync data with a backend web service.)
+Green Activities is a mobile application that allows users to record and track eco-friendly activities that contribute to Singapore’s Green Plan 2030, helping users stay engaged with sustainable practices through activity tracking and milestones.
 
 ---
 
@@ -19,6 +18,10 @@ It connects to a backend **web service (API)** to retrieve and store data, ensur
 - Integration with a backend web service
 - Data stored and retrieved via RESTful API calls
 - Error handling and input validation
+- Activity tracking aligned with Singapore’s Green Plan 2030 pillars
+- Support for multiple pillars per activity
+- Milestone system that awards titles for every five activities added
+- Persistent data across sessions and devices
 
 ---
 
@@ -31,11 +34,10 @@ The table below documents the available API routes used by the mobile applicatio
 
 | Route | HTTP Method | Description | Request Body / Parameters |
 |------|------------|-------------|----------------------------|
-| `/users/login` | POST | Authenticates a user | JSON (email, password) |
-| `/users/register` | POST | Registers a new user | JSON (name, email, password) |
-| `/items` | GET | Retrieves all items | None |
-| `/items/:id` | PUT | Updates an existing item | URL param + JSON body |
-| `/items/:id` | DELETE | Deletes an item | URL param |
+| `/allactivities` | Get | Retrieves all green activities | None |
+| `/addactivity` | POST | Creates a new green activity | JSON (activity_name, activity_description, activity_image, pillars, date) |
+| `/editactivity/:id` | PUT | Updates an existing activity by ID | URL param (id) + JSON (any of: activity_name, activity_description, activity_image, pillars, date) |
+| `/deleteactivity/:id` | DELETE | Deletes an activity by ID | URL param (id) |
 
 ---
 
@@ -67,8 +69,7 @@ As this is a team project, each member’s role and contributions are documented
 
 | Name | Role | Responsibilities |
 |------|------|------------------|
-| Student A | Frontend Developer | UI design, layout, screen navigation |
-| Student B | Backend Developer | API routes, database integration |
-| Student C | Project Manager | Planning, coordination, documentation |
+| Koh Jia Ming | Frontend Developer | UI design, layout, screen navigation |
+| Mohammed Danish Fikri Bin Mohammed Ridzuan | Backend Developer | API routes, database integration, additional features on Frontend |
 
 ---
