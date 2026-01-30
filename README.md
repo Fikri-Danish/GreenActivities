@@ -45,14 +45,9 @@ The table below documents the available API routes used by the mobile applicatio
 
 The screenshots below showcase the key screens of the mobile application.
 
-![Login Screen](./docs/placeholder.jpg)  
-*Login Screen*
-
-![Home Screen](./docs/placeholder.jpg)  
-*Home Screen*
-
-![Add Item Screen](./docs/placeholder.jpg)  
-*Add Item Screen*
+| **Home Page** | **Activity List Page** | **Add Activity Page** | **Acitivty Detail Page** |
+|--------------------------|---------------------------|-------------------------------------|-------------------------------------|
+| ![Home](./assets/home_screen.gif) | ![ActivityList](./assets/activity_list.gif) | ![AddActivity](./assets/add_activity.gif) | ![Activity Detail](./assets/activity_details.gif) |
 
 ---
 
