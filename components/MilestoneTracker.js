@@ -1,127 +1,90 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, Alert, Animated } from 'react-native';
+import React from 'react';
+import { View, Text } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import styles from '../Appstyles';
 
-const API_URL = 'https://onlinegreenactivitieswebservice.onrender.com';
+const MILESTONES = [
+  { count: 5, label: 'Getting Started', icon: 'footsteps-outline' },
+  { count: 10, label: 'Building Momentum', icon: 'leaf-outline' },
+  { count: 15, label: 'On a Roll', icon: 'flame-outline' },
+  { count: 20, label: 'Eco Enthusiast', icon: 'heart-outline' },
+  { count: 25, label: 'Green Guardian', icon: 'shield-outline' },
+  { count: 30, label: 'Sustainability Star', icon: 'star-outline' },
+  { count: 35, label: 'Earth Protector', icon: 'earth-outline' },
+  { count: 40, label: 'Climate Champion', icon: 'trophy-outline' },
+  { count: 45, label: 'Eco Warrior', icon: 'fitness-outline' },
+  { count: 50, label: 'Green Hero', icon: 'medal-outline' },
+];
 
-const MilestoneTracker = ({ activityCount }) => {
-  const shownMilestones = useRef(new Set());
-  const [progress, setProgress] = useState(0);
-  const [nextMilestone, setNextMilestone] = useState(5);
-  const progressAnim = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    checkMilestone(activityCount);
-    updateProgress(activityCount);
-  }, [activityCount]);
-
-  const updateProgress = (count) => {
-    const next = Math.ceil(count / 5) * 5;
-    const previous = next - 5;
-    const currentProgress = count - previous;
-    const progressPercentage = (currentProgress / 5) * 100;
-
-    setNextMilestone(next);
-    setProgress(progressPercentage);
-
-    Animated.timing(progressAnim, {
-      toValue: progressPercentage,
-      duration: 500,
-      useNativeDriver: false,
-    }).start();
-  };
-
-  const checkMilestone = async (count) => {
-    if (count > 0 && count % 5 === 0) {
-      const milestoneKey = `milestone_${count}`;
-
-      if (shownMilestones.current.has(milestoneKey)) {
-        return;
-      }
-
-      try {
-        const response = await fetch(`${API_URL}/milestone/${count}`);
-
-        if (response.ok) {
-          const data = await response.json();
-
-          if (!data || !data.shown) {
-            showMilestoneAlert(count);
-          } else {
-            shownMilestones.current.add(milestoneKey);
-          }
-        } else if (response.status === 404) {
-          showMilestoneAlert(count);
-        }
-      } catch (error) {
-        console.error('Error checking milestone:', error);
-      }
-    }
-  };
-
-  const showMilestoneAlert = (count) => {
-    Alert.alert(
-      '🎉 Milestone Achieved!',
-      `Congratulations! You've created ${count} activities. Keep up the great work!`,
-      [
-        {
-          text: 'Amazing!',
-          onPress: async () => {
-            await saveMilestone(count);
-            shownMilestones.current.add(`milestone_${count}`);
-          }
-        }
-      ]
+export default function MilestoneTracker({ activityCount }) {
+  // Find current and next milestone
+  const currentMilestone = [...MILESTONES]
+    .reverse()
+    .find(m => activityCount >= m.count) || MILESTONES[0];
+  
+  const nextMilestone = MILESTONES.find(m => m.count > activityCount);
+  
+  if (!nextMilestone) {
+    return (
+      <View style={styles.milestoneContainer}>
+        <View style={styles.milestoneHeader}>
+          <View style={styles.milestoneIconContainer}>
+            <Ionicons name="star" size={24} color="#059669" />
+          </View>
+          <Text style={styles.milestoneTitle}>
+              Maximum Level Reached!
+          </Text>
+        </View>
+        <View style={styles.milestoneProgressBarContainer}>
+          <View 
+            style={[
+              styles.milestoneProgressBar, 
+              { width: '100%' }
+            ]} 
+          />
+        </View>
+        <Text style={styles.milestoneProgressText}>
+          {activityCount} activities • Environmental Hero
+        </Text>
+      </View>
     );
-  };
+  }
 
-  const saveMilestone = async (count) => {
-    try {
-      await fetch(`${API_URL}/milestone`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          milestone_count: count,
-          shown: true,
-          date_achieved: new Date().toISOString()
-        })
-      });
-    } catch (error) {
-      console.error('Error saving milestone:', error);
-    }
-  };
+  const progressPercentage = 
+    ((activityCount - currentMilestone.count) / 
+    (nextMilestone.count - currentMilestone.count)) * 100;
 
-  const progressWidth = progressAnim.interpolate({
-    inputRange: [0, 100],
-    outputRange: ['0%', '100%'],
-  });
+  const activitiesRemaining = nextMilestone.count - activityCount;
 
   return (
     <View style={styles.milestoneContainer}>
       <View style={styles.milestoneHeader}>
-        <Ionicons name="trophy" size={22} color="#FFD700" />
-        <Text style={styles.milestoneTitle}>
-          {activityCount} / {nextMilestone} Activities
-        </Text>
+        <View style={styles.milestoneIconContainer}>
+          <Ionicons 
+            name={nextMilestone.icon} 
+            size={20} 
+            color="#059669" 
+          />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.milestoneTitle}>
+            {nextMilestone.label}
+          </Text>
+          <Text style={styles.milestoneProgressText}>
+            {activityCount} / {nextMilestone.count}
+            {activitiesRemaining > 0 && ` • ${activitiesRemaining} more`}
+          </Text>
+        </View>
       </View>
-
+      
       <View style={styles.milestoneProgressBarContainer}>
-        <Animated.View
+        <View 
           style={[
-            styles.milestoneProgressBar,
-            { width: progressWidth }
-          ]}
+            styles.milestoneProgressBar, 
+            { width: `${progressPercentage}%` }
+          ]} 
         />
       </View>
-
-      <Text style={styles.milestoneProgressText}>
-        {nextMilestone - activityCount} more to next milestone!
-      </Text>
     </View>
   );
-};
-
-export default MilestoneTracker;
+}
