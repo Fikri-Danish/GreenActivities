@@ -54,7 +54,7 @@ The screenshots below showcase the key screens of the mobile application.
 ## Video walkthrough of the app
 
 A short video demonstrating the features and flow of the application:  
-https://www.youtube.com/watch?v=somevideoplaceholder
+https://youtu.be/4D9Tu-qLdOU
 
 ---
 
